@@ -35,7 +35,7 @@ vendor:
 
 clean:
 	@echo $P cleanup
-	@rm $(target)
+	@rm -f $(target)
 	@rm -rf $(build_dir)
 
 re: clean build
