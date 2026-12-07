@@ -1,9 +1,6 @@
 build_dir	= build
 
-target			= scop
-junit_report	= $(build_dir)/report.xml
-cover_report	= $(build_dir)/coverage.out
-
+target		= scop
 
 build:
 	@echo $P building $(notdir $(target))
@@ -13,11 +10,8 @@ test:
 	@echo $P running test
 	@go tool gotestsum \
 		--format=dots \
-		--junitfile $(junit_report) \
 		-- \
-		-coverprofile $(cover_report) \
 		 ./...
-
 
 run: build
 	@echo $P run $(notdir $(target))
@@ -31,17 +25,14 @@ vendor:
 	@echo $P Vendoring things
 	@go mod vendor
 
-# @gum spin --spinner meter --title "Vedoring" -- go mod vendor
-
 clean:
 	@echo $P cleanup
-	@rm -f $(target)
 	@rm -rf $(build_dir)
 
-re: clean build
+fclean:
+	@rm -f $(target)
 
-e-%:
-	@echo $*
+re: clean build
 
 
 P	= "\033[0;35m▶\033[0m"

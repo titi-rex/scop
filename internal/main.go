@@ -148,7 +148,7 @@ func main() {
 		shader.Use()
 
 		// compute projection
-		projMat := matrice.NewPerspective(ogm.Rad(float32(fov)), wWidth/wHeight, 0.1, 10)
+		projMat := matrice.NewPerspective(ogm.Rad(float32(fov)), wWidth/wHeight, 0.1, 100)
 
 		// compute autorotation
 		angle.Add(autoRotate)

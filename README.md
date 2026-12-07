@@ -1,4 +1,4 @@
-_This project has been created as part of the 42 curriculum by lalegran_
+_This project has been created as part of the 42 curriculum by lalegran._
 
 # Scop
 
@@ -19,7 +19,7 @@ mise i
 Compile with:
 
 ```shell
-make
+make build
 ```
 
 Run:
